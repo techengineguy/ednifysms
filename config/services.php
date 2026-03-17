@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    'zeptomail' => [
+        'key'      => env('ZEPTOMAIL_API_KEY'),
+        'from'     => env('MAIL_FROM_ADDRESS'),
+        'from_name'=> env('MAIL_FROM_NAME'),
+    ],
+
+    'contact' => [
+        'to_email' => env('CONTACT_TO_EMAIL', 'info@anettcom.com'),
+        'to_name' => env('CONTACT_TO_NAME', 'Ednify SMS'),
+    ],
+
 ];

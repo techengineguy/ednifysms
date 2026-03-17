@@ -19,15 +19,6 @@
       <h2 class="text-2xl font-black text-slate-900 mb-8">Get in Touch</h2>
       <div class="space-y-6">
         <div class="flex gap-4 items-start">
-          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center" style="background:rgba(var(--primary-rgb),.12)">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="var(--primary)" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="var(--primary)" stroke-width="2"/></svg>
-          </div>
-          <div>
-            <p class="font-bold text-slate-500 text-xs uppercase tracking-wider mb-1">Address</p>
-            <p class="text-slate-700 text-sm leading-relaxed">Suite 1 Grace, Gas House, Omobolanle, Osogbo</p>
-          </div>
-        </div>
-        <div class="flex gap-4 items-start">
           <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center" style="background:rgba(132,204,22,.1)">
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16l.19.92z" stroke="#84cc16" stroke-width="2"/></svg>
           </div>
@@ -48,58 +39,82 @@
           </div>
         </div>
       </div>
-
-      <div class="mt-10 rounded-2xl overflow-hidden border border-slate-100 shadow-sm" style="height:180px;background:linear-gradient(135deg,#e0f2fe,#f0fdf4)">
-        <div class="w-full h-full flex flex-col items-center justify-center gap-2">
-          <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="var(--primary)" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="var(--primary)" stroke-width="1.8"/></svg>
-          <p class="text-sm text-slate-500 font-medium">Osogbo, Osun State, Nigeria</p>
-          <a href="https://maps.google.com/?q=Osogbo,Osun,Nigeria" target="_blank" class="text-xs font-semibold hover:underline" style="color:var(--primary)">Open in Google Maps →</a>
-        </div>
-      </div>
     </div>
 
     <div class="lg:col-span-3 fu" style="transition-delay:.1s">
       <div class="bg-white rounded-2xl border border-slate-100 shadow-lg p-8">
         <h2 class="text-2xl font-black text-slate-900 mb-2">Send Us a Message</h2>
         <p class="text-slate-500 text-sm mb-7">Fill out the form below and we'll get back to you shortly.</p>
-        <form id="contact-form" onsubmit="submitForm(event)" class="space-y-5">
+
+        @if (session('contact_success'))
+          <div class="mb-6 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            Message received. We’ll get back to you shortly.
+          </div>
+        @endif
+
+        <form id="contact-form" method="POST" action="{{ route('marketing.contact.store') }}" class="space-y-5">
+          @csrf
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">First Name *</label>
-              <input required type="text" class="form-input" placeholder="John"/>
+              <input required type="text" class="form-input" id="first_name" name="first_name" placeholder="John"/>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Last Name *</label>
-              <input required type="text" class="form-input" placeholder="Adeyemi"/>
+              <input required type="text" class="form-input" id="last_name" name="last_name" placeholder="Adeyemi"/>
             </div>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Email Address *</label>
-            <input required type="email" class="form-input" placeholder="principal@yourschool.edu.ng"/>
+            <input required type="email" class="form-input" id="email" name="email" placeholder="principal@yourschool.edu.ng"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Who you are *</label>
+            <select required class="form-input" id="user_kind" name="user_kind">
+              <option value="" disabled selected>Select one</option>
+              <option value="school_admin">School Admin</option>
+              <option value="school_owner">School Owner</option>
+              <option value="teacher">Teacher</option>
+              <option value="parent">Parent</option>
+              <option value="student">Student</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Plan Type *</label>
+              <select required class="form-input" id="plan_type" name="plan_type">
+                <option value="" disabled selected>Select a plan</option>
+                <option value="standard">Standard</option>
+                <option value="premium">Premium</option>
+                <option value="corporate">Corporate Plan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">School Type *</label>
+              <select required class="form-input" id="school_type" name="school_type">
+                <option value="" disabled selected>Select a school type</option>
+                <option value="nursery">Nursery</option>
+                <option value="primary">Primary</option>
+                <option value="secondary">Secondary</option>
+              </select>
+            </div>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Phone Number</label>
-            <input type="tel" class="form-input" placeholder="+234 800 000 0000"/>
+            <input type="tel" class="form-input" id="phone" name="phone" placeholder="+234 800 000 0000" required />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">School Name</label>
-            <input type="text" class="form-input" placeholder="Your School Name"/>
+            <input type="text" class="form-input" id="school_name" name="school_name" placeholder="Your School Name"/>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Message *</label>
-            <textarea required rows="4" class="form-input resize-none" placeholder="Tell us about your school and what you need…"></textarea>
+            <textarea required rows="4" class="form-input resize-none" id="message" name="message" placeholder="Tell us about your school and what you need…"></textarea>
           </div>
           <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-xl font-bold text-black text-sm shadow-lg transition hover:opacity-90 bg-primary-grad">
-            Send Message →
+            Send Message
           </button>
         </form>
-        <div id="form-success" class="hidden text-center py-10">
-          <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background:rgba(132,204,22,.1)">
-            <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="#84cc16" stroke-width="2" stroke-linecap="round"/><polyline points="22 4 12 14.01 9 11.01" stroke="#84cc16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3 class="font-black text-xl text-slate-900 mb-2">Message Sent!</h3>
-          <p class="text-slate-500 text-sm">Thank you for reaching out. We'll get back to you shortly.</p>
-        </div>
       </div>
     </div>
   </div>

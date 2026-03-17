@@ -140,7 +140,6 @@
       <div>
         <h5 class="font-semibold text-xs mb-4 text-slate-300 uppercase tracking-wider">Get in Touch</h5>
         <ul class="space-y-2.5 text-sm text-slate-400">
-          <li class="flex gap-2 items-start"><span>Suite 1 Grace, Gas House, Omobolanle, Osogbo</span></li>
           <li><a href="mailto:hello@ednifysms.com" class="hover:text-white transition">hello@ednifysms.com</a></li>
           <li><a href="mailto:sales@ednifysms.com" class="hover:text-white transition">sales@ednifysms.com</a></li>
           <li><a href="tel:+2348037918201" class="hover:text-white transition">+234 803 791 8201</a></li>
@@ -165,6 +164,22 @@
     </div>
   </div>
 </footer>
+
+<!-- WhatsApp floating action button -->
+<a
+  id="whatsapp-fab"
+  href="https://wa.me/2348037918201?text=Hello%20Ednify%20SMS%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp"
+  class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-xl flex items-center justify-center"
+  style="background:#25D366"
+>
+  <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path fill="#fff" d="M19.11 17.44c-.28-.14-1.66-.82-1.92-.91-.26-.1-.45-.14-.64.14-.19.28-.73.91-.89 1.1-.16.19-.33.21-.6.07-.28-.14-1.16-.43-2.21-1.37-.82-.73-1.37-1.64-1.53-1.92-.16-.28-.02-.43.12-.57.12-.12.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.87-2.11-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.49.07-.75.35-.26.28-.98.96-.98 2.34s1 2.71 1.14 2.9c.14.19 1.97 3.01 4.77 4.22.66.28 1.17.45 1.57.58.66.21 1.26.18 1.73.11.53-.08 1.66-.68 1.89-1.34.23-.66.23-1.23.16-1.34-.07-.12-.26-.19-.54-.33Z"/>
+    <path fill="#fff" d="M16.02 3C8.84 3 3 8.84 3 16.02c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74a12.96 12.96 0 0 0 6.37 1.67h.01c7.18 0 13.02-5.84 13.02-13.02C29.05 8.84 23.2 3 16.02 3Zm0 23.66h-.01c-2.09 0-4.13-.56-5.9-1.62l-.42-.25-3.94 1.03 1.05-3.84-.27-.44a10.65 10.65 0 0 1-1.62-5.68c0-5.88 4.78-10.66 10.66-10.66 2.85 0 5.54 1.11 7.56 3.12a10.6 10.6 0 0 1 3.11 7.55c0 5.88-4.78 10.66-10.66 10.66Z"/>
+  </svg>
+</a>
 
 <script>
 function initFadeUps() {
@@ -214,20 +229,6 @@ function setBilling(mode) {
   });
 }
 
-function submitForm(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  if (!btn) return;
-
-  btn.textContent = 'Sending…';
-  btn.disabled = true;
-
-  setTimeout(() => {
-    document.getElementById('contact-form')?.style && (document.getElementById('contact-form').style.display = 'none');
-    document.getElementById('form-success')?.classList.remove('hidden');
-  }, 1200);
-}
-
 function toggleMobile() {
   document.getElementById('mobile-menu')?.classList.toggle('open');
 }
@@ -241,6 +242,21 @@ window.addEventListener('scroll', () => {
 document.addEventListener('DOMContentLoaded', () => {
   initFadeUps();
   setBilling(billing);
+
+  const params = new URLSearchParams(window.location.search);
+  const plan = params.get('plan');
+  const planSelect = document.getElementById('plan_type');
+  if (plan && planSelect) {
+    planSelect.value = plan;
+  }
+
+  if (plan && window.location.hash !== '#contact-form') {
+    history.replaceState(null, '', `${window.location.pathname}${window.location.search}#contact-form`);
+  }
+
+  if (plan || window.location.hash === '#contact-form') {
+    document.getElementById('contact-form')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
 });
 </script>
 </body>

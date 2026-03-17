@@ -38,7 +38,7 @@
           <span class="text-slate-400 text-sm mb-1.5 price-period" data-term="/ Term" data-year="/ Year">/ Term</span>
         </div>
         <p class="text-slate-400 text-xs mb-6">Yearly: <span class="font-semibold text-slate-500" id="std-alt">N2,100/year</span></p>
-        <a href="{{ route('marketing.pricing') }}" class="block text-center py-3 rounded-xl border border-amber-200 font-bold text-sm hover:bg-amber-50 transition mb-7" style="color:var(--primary)">Choose Plan</a>
+        <a href="{{ route('marketing.contact', ['plan' => 'standard']) }}#contact-form" class="block text-center py-3 rounded-xl border border-amber-200 font-bold text-sm hover:bg-amber-50 transition mb-7" style="color:var(--primary)">Choose Plan</a>
         <ul class="space-y-3 text-sm text-slate-600">
           <li class="flex gap-2.5"><span class="text-lime-500 font-bold">✓</span> Student management</li>
           <li class="flex gap-2.5"><span class="text-lime-500 font-bold">✓</span> Parent management</li>
@@ -62,7 +62,7 @@
           <span class="text-slate-400 text-sm mb-1.5 price-period" data-term="/ Term" data-year="/ Year">/ Term</span>
         </div>
         <p class="text-slate-500 text-xs mb-6">Yearly: <span class="font-semibold text-slate-400" id="pre-alt">N3,000/year</span></p>
-        <a href="{{ route('marketing.pricing') }}" class="block text-center py-3 rounded-xl font-bold text-black text-sm mb-7 shadow-lg bg-primary-grad">Choose Plan</a>
+        <a href="{{ route('marketing.contact', ['plan' => 'premium']) }}#contact-form" class="block text-center py-3 rounded-xl font-bold text-black text-sm mb-7 shadow-lg bg-primary-grad">Choose Plan</a>
         <ul class="space-y-3 text-sm text-slate-300">
           <li class="flex gap-2.5"><span class="text-lime-400 font-bold">✓</span> All Standard Features</li>
           <li class="flex gap-2.5"><span class="text-lime-400 font-bold">✓</span> Payroll</li>
@@ -83,7 +83,7 @@
           <span class="text-slate-400 text-sm mb-1.5 price-period" data-term="/ Term" data-year="/ Year">/ Term</span>
         </div>
         <p class="text-slate-400 text-xs mb-6">Yearly: <span class="font-semibold text-slate-500" id="cor-alt">N4,500/year</span></p>
-        <a href="{{ route('marketing.pricing') }}" class="block text-center py-3 rounded-xl border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 transition mb-7">Choose Plan</a>
+        <a href="{{ route('marketing.contact', ['plan' => 'corporate']) }}#contact-form" class="block text-center py-3 rounded-xl border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 transition mb-7">Choose Plan</a>
         <ul class="space-y-3 text-sm text-slate-600">
           <li class="flex gap-2.5"><span class="text-lime-500 font-bold">✓</span> All Premium Features</li>
           <li class="flex gap-2.5"><span class="text-lime-500 font-bold">✓</span> Hostel Management</li>
