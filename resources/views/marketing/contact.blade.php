@@ -72,11 +72,11 @@
             <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Who you are *</label>
             <select required class="form-input" id="user_kind" name="user_kind">
               <option value="" disabled selected>Select one</option>
-              <option value="School Admin">School Admin</option>
-              <option value="School Owner">School Owner</option>
-              <option value="Teacher">Teacher</option>
-              <option value="Parent">Parent</option>
-              <option value="Student">Student</option>
+              <option value="school_admin">School Admin</option>
+              <option value="school_owner">School Owner</option>
+              <option value="teacher">Teacher</option>
+              <option value="parent">Parent</option>
+              <option value="student">Student</option>
             </select>
           </div>
           <div class="grid sm:grid-cols-2 gap-5">
@@ -84,18 +84,19 @@
               <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Plan Type *</label>
               <select required class="form-input" id="plan_type" name="plan_type">
                 <option value="" disabled selected>Select a plan</option>
-                <option value="Standard Plan">Standard Plan</option>
-                <option value="Premium Plan">Premium Plan</option>
-                <option value="Corporate Plan">Corporate Plan</option>
+                <option value="standard">Standard Plan</option>
+                <option value="premium">Premium Plan</option>
+                <option value="corporate">Corporate Plan</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">School Type *</label>
               <select required class="form-input" id="school_type" name="school_type">
                 <option value="" disabled selected>Select a school type</option>
-                <option value="Nursery">Nursery</option>
-                <option value="Primary">Primary</option>
-                <option value="Secondary">Secondary</option>
+                <option value="nursery">Nursery</option>
+                <option value="primary">Primary</option>
+                <option value="secondary">Secondary</option>
+                <option value="tertiary">Tertiary</option>
               </select>
             </div>
           </div>

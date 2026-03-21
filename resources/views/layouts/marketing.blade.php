@@ -93,6 +93,7 @@
       <a href="{{ route('marketing.home') }}" class="nav-link text-base font-medium text-slate-600 hover:text-slate-900 cursor-pointer {{ request()->routeIs('marketing.home') ? 'active' : '' }}">Home</a>
       <a href="{{ route('marketing.features') }}" class="nav-link text-base font-medium text-slate-600 hover:text-slate-900 cursor-pointer {{ request()->routeIs('marketing.features') ? 'active' : '' }}">Features</a>
       <a href="{{ route('marketing.pricing') }}" class="nav-link text-base font-medium text-slate-600 hover:text-slate-900 cursor-pointer {{ request()->routeIs('marketing.pricing') ? 'active' : '' }}">Pricing</a>
+      <a href="{{ route('marketing.blogs.index') }}" class="nav-link text-base font-medium text-slate-600 hover:text-slate-900 cursor-pointer {{ request()->routeIs('marketing.blogs.*') ? 'active' : '' }}">Blog</a>
       <a href="{{ route('marketing.contact') }}" class="nav-link text-base font-medium text-slate-600 hover:text-slate-900 cursor-pointer {{ request()->routeIs('marketing.contact') ? 'active' : '' }}">Contact</a>
     </div>
 
@@ -109,6 +110,7 @@
       <a href="{{ route('marketing.home') }}" class="text-base font-medium text-slate-700 py-2.5 px-3 rounded-lg hover:bg-slate-50 cursor-pointer">Home</a>
       <a href="{{ route('marketing.features') }}" class="text-base font-medium text-slate-700 py-2.5 px-3 rounded-lg hover:bg-slate-50 cursor-pointer">Features</a>
       <a href="{{ route('marketing.pricing') }}" class="text-base font-medium text-slate-700 py-2.5 px-3 rounded-lg hover:bg-slate-50 cursor-pointer">Pricing</a>
+      <a href="{{ route('marketing.blogs.index') }}" class="text-base font-medium text-slate-700 py-2.5 px-3 rounded-lg hover:bg-slate-50 cursor-pointer">Blog</a>
       <a href="{{ route('marketing.contact') }}" class="text-base font-medium text-slate-700 py-2.5 px-3 rounded-lg hover:bg-slate-50 cursor-pointer">Contact</a>
     </div>
   </div>
