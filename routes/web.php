@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BlogManagementController;
+use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Auth\LoginController;
 //use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Marketing\BlogController;
@@ -26,9 +27,13 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Admin Blog Management Routes
+// Admin Routes (protected)
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    // Blog Management
     Route::resource('blogs', BlogManagementController::class);
     Route::post('/blogs/{blog}/publish', [BlogManagementController::class, 'publish'])->name('blogs.publish');
     Route::post('/blogs/{blog}/unpublish', [BlogManagementController::class, 'unpublish'])->name('blogs.unpublish');
+
+    // User Management (admin only)
+    Route::middleware('admin.only')->resource('users', UserManagementController::class);
 });

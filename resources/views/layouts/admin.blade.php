@@ -39,7 +39,15 @@
       <span class="text-xs font-semibold text-slate-500 ml-2">ADMIN</span>
     </a>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-6">
+        @auth
+          @if (auth()->user()?->is_admin)
+            <a href="{{ route('admin.users.index') }}" class="text-sm font-medium text-slate-600 hover:text-slate-900">Users</a>
+          @endif
+          <a href="{{ route('admin.blogs.index') }}" class="text-sm font-medium text-slate-600 hover:text-slate-900">Blogs</a>
+        @endauth
+      </div>
       <a href="/" class="text-sm font-medium text-slate-600 hover:text-slate-900">← Back to Site</a>
       @auth
         <form action="{{ route('logout') }}" method="POST" class="inline">
