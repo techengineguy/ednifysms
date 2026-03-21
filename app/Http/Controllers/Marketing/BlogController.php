@@ -19,6 +19,13 @@ class BlogController extends Controller
 
     public function show(Blog $blog): View
     {
-        return view('marketing.blogs.show', compact('blog'));
+        $comments = $blog->comments()->latest()->get();
+        $recentBlogs = Blog::whereNotNull('published_at')
+            ->where('id', '!=', $blog->id)
+            ->orderBy('published_at', 'desc')
+            ->limit(5)
+            ->get();
+
+        return view('marketing.blogs.show', compact('blog', 'comments', 'recentBlogs'));
     }
 }

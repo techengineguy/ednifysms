@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Auth\LoginController;
 //use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Marketing\BlogController;
+use App\Http\Controllers\Marketing\CommentController;
 use App\Http\Controllers\Marketing\ContactController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,7 @@ Route::post('/contact', [ContactController::class, 'store'])->name('marketing.co
 
 Route::get('/blogs', [BlogController::class, 'index'])->name('marketing.blogs.index');
 Route::get('/blogs/{blog}', [BlogController::class, 'show'])->name('marketing.blogs.show');
+Route::post('/blogs/{blog}/comments', [CommentController::class, 'store'])->name('marketing.comments.store');
 
 // Authentication Routes
 Route::middleware('guest')->group(function () {

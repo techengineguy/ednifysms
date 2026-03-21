@@ -129,7 +129,10 @@ By leveraging these tools, schools can ensure that important information reaches
         ];
 
         foreach ($blogs as $blog) {
-            Blog::create($blog);
+            Blog::firstOrCreate(
+                ['slug' => $blog['slug']],
+                $blog
+            );
         }
     }
 }
